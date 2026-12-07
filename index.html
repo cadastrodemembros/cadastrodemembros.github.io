@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadastro de Membros</title>
+<meta name="description" content="Faça seu cadastro de membro da igreja.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3f7;--card:#fff;--ink:#1d1222;--mut:#6b5d72;--line:#e3dbe7;--plum:#4a1d5c;--gold:#f2b705;--ok:#1f7a4d;--err:#b42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+.top{background:var(--plum);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 120px;position:relative;overflow:hidden}
+.top .in{max-width:640px;margin:0 auto;position:relative}
+.top small{color:var(--gold);font-weight:600;font-size:14px}
+.top h1{font-size:clamp(32px,5vw,48px);margin:8px 0 10px}
+.top p{margin:0;color:#e9dcef}
+.top svg{position:absolute;right:-40px;top:-30px;width:300px;height:300px;opacity:.14}
+main{max-width:640px;margin:-88px auto 0;padding:0 max(4vw,14px) 48px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);box-shadow:0 18px 40px -24px rgba(40,10,50,.45)}
+.card h2{font-size:26px;margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 22px;font-size:15px}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend{font-family:Outfit,sans-serif;font-weight:700;font-size:18px;color:var(--plum);margin-bottom:12px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.req{color:var(--err)}
+input,select{width:100%;min-height:46px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:disabled{opacity:.5}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut)}
+.chk input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--plum)}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--plum);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.55}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.msg{font-size:15px;font-weight:500}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.done{text-align:center;padding:20px 0}
+.done svg{width:72px;height:72px}
+.done h2{margin:12px 0 8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="88" y="10" width="24" height="180" rx="4" fill="#fff"/><rect x="40" y="58" width="120" height="24" rx="4" fill="#fff"/></svg>
+  <div class="in">
+    <h1>Cadastro de membros</h1>
+    <p>Que alegria ter você com a gente! Preencha seus dados para que a liderança possa conhecer, acompanhar e cuidar melhor de cada pessoa da igreja.</p>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <div id="formArea">
+      <h2>Seus dados</h2>
+      <p class="lead">Leva menos de dois minutos. Já se cadastrou? Se algo mudou, é só preencher de novo.</p>
+      <form id="f" novalidate>
+        <fieldset>
+          <legend>Informações básicas</legend>
+          <div class="grid">
+            <div class="full"><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" autocomplete="name"></div>
+            <div><label for="whatsapp">WhatsApp <span class="req">*</span></label><input id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999"></div>
+            <div><label for="nascimento">Data de nascimento</label><input id="nascimento" type="date"></div>
+            <div class="full"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="seunome@email.com"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Vida na igreja</legend>
+          <div class="grid">
+            <div><label for="batizado">É batizado(a)?</label>
+              <select id="batizado"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Quero me batizar</option></select></div>
+            <div><label for="batismo">Data do batismo</label><input id="batismo" type="date" disabled></div>
+          </div>
+        </fieldset>
+        <label class="chk"><input type="checkbox" id="lgpd"> Autorizo a igreja a guardar estes dados apenas para cuidado pastoral e comunicação da igreja. Só a liderança tem acesso à lista.</label>
+        <div class="row">
+          <button class="btn" id="save" type="submit">Enviar cadastro</button>
+          <span class="msg" id="msg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+    <div class="done" id="done" hidden>
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#e3f4ea"/><path d="M22 37l9 9 19-20" fill="none" stroke="#1f7a4d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="doneT">Cadastro recebido!</h2>
+      <p class="lead">Obrigado e seja bem-vindo(a). Deus abençoe!</p>
+      <button class="btn" id="novo" type="button">Fazer outro cadastro</button>
+    </div>
+  </section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=['nome','whatsapp','nascimento','email','batizado','batismo'];
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfYmNKtTJOvGIFb2Afy48aEd_BCTUdx3s3ai5otAiE9xJrnyw/formResponse';
+const AUT='Autorizo a igreja a guardar estes dados apenas para cuidado pastoral e comunicação da igreja. Só a liderança tem acesso à lista.';
+$('whatsapp').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<3?d:d.length<8?'('+d.slice(0,2)+') '+d.slice(2):'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4)});
+$('batizado').addEventListener('change',()=>{$('batismo').disabled=$('batizado').value!=='Sim'});
+const say=(t,k)=>{$('msg').textContent=t;$('msg').className='msg '+(k||'')};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v={};F.forEach(k=>v[k]=$(k).value.trim());
+  if(!v.nome){say('Informe seu nome completo.','err');$('nome').focus();return}
+  if(v.whatsapp.replace(/\D/g,'').length<10){say('Informe um WhatsApp válido com DDD.','err');$('whatsapp').focus();return}
+  if(v.email&&!/^\S+@\S+\.\S+$/.test(v.email)){say('Confira o e-mail.','err');$('email').focus();return}
+  if(!$('lgpd').checked){say('Marque a autorização para continuar.','err');return}
+  const p=new URLSearchParams();
+  p.append('entry.1993938822',v.nome);
+  p.append('entry.376247523',v.whatsapp);
+  const dt=(id,val)=>{if(!val)return;const [y,m,d]=val.split('-');p.append(id+'_year',y);p.append(id+'_month',String(+m));p.append(id+'_day',String(+d))};
+  dt('entry.1995178559',v.nascimento);
+  if(v.email)p.append('entry.646751648',v.email);
+  if(v.batizado)p.append('entry.2057377183',v.batizado);
+  if(v.batizado==='Sim')dt('entry.332176388',v.batismo);
+  p.append('entry.969359811',AUT);
+  $('save').disabled=true;say('Enviando…');
+  fetch(FORM,{method:'POST',mode:'no-cors',body:p})
+    .then(()=>{$('save').disabled=false;say('');$('formArea').hidden=true;$('done').hidden=false;window.scrollTo({top:0,behavior:'smooth'})})
+    .catch(()=>{$('save').disabled=false;say('Não foi possível enviar. Confira sua internet e tente novamente.','err')});
+});
+$('novo').addEventListener('click',()=>{$('f').reset();$('batismo').disabled=true;$('done').hidden=true;$('formArea').hidden=false});
+}
+</script>
+</body>
+</html>
