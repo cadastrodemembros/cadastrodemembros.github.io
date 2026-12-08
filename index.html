@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cadastro de Membros</title>
+<meta name="theme-color" content="#4a1d5c">
 <meta name="description" content="Faça seu cadastro de membro da igreja.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +62,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
           <legend>Informações básicas</legend>
           <div class="grid">
             <div class="full"><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" autocomplete="name"></div>
-            <div><label for="whatsapp">WhatsApp <span class="req">*</span></label><input id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999"></div>
+            <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 99999-9999"></div>
             <div><label for="nascimento">Data de nascimento</label><input id="nascimento" type="date"></div>
             <div class="full"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="seunome@email.com"></div>
           </div>
@@ -102,12 +103,12 @@ $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const v={};F.forEach(k=>v[k]=$(k).value.trim());
   if(!v.nome){say('Informe seu nome completo.','err');$('nome').focus();return}
-  if(v.whatsapp.replace(/\D/g,'').length<10){say('Informe um WhatsApp válido com DDD.','err');$('whatsapp').focus();return}
+  if(v.whatsapp&&v.whatsapp.replace(/\D/g,'').length<10){say('Informe um WhatsApp válido com DDD.','err');$('whatsapp').focus();return}
   if(v.email&&!/^\S+@\S+\.\S+$/.test(v.email)){say('Confira o e-mail.','err');$('email').focus();return}
   if(!$('lgpd').checked){say('Marque a autorização para continuar.','err');return}
   const p=new URLSearchParams();
   p.append('entry.1993938822',v.nome);
-  p.append('entry.376247523',v.whatsapp);
+  if(v.whatsapp)p.append('entry.376247523',v.whatsapp);
   const dt=(id,val)=>{if(!val)return;const [y,m,d]=val.split('-');p.append(id+'_year',y);p.append(id+'_month',String(+m));p.append(id+'_day',String(+d))};
   dt('entry.1995178559',v.nascimento);
   if(v.email)p.append('entry.646751648',v.email);
