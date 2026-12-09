@@ -70,6 +70,8 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
         <fieldset>
           <legend>Vida na igreja</legend>
           <div class="grid">
+            <div class="full"><label for="primeira">É sua primeira vez aqui na igreja?</label>
+              <select id="primeira"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
             <div><label for="batizado">É batizado(a)?</label>
               <select id="batizado"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Quero me batizar</option></select></div>
             <div><label for="batismo">Data do batismo</label><input id="batismo" type="date" disabled></div>
@@ -93,7 +95,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
 <script>
 {
 const $=id=>document.getElementById(id);
-const F=['nome','whatsapp','nascimento','email','batizado','batismo'];
+const F=['nome','whatsapp','nascimento','email','primeira','batizado','batismo'];
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfYmNKtTJOvGIFb2Afy48aEd_BCTUdx3s3ai5otAiE9xJrnyw/formResponse';
 const AUT='Autorizo a igreja a guardar estes dados apenas para cuidado pastoral e comunicação da igreja. Só a liderança tem acesso à lista.';
 $('whatsapp').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<3?d:d.length<8?'('+d.slice(0,2)+') '+d.slice(2):'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4)});
@@ -112,6 +114,7 @@ $('f').addEventListener('submit',e=>{
   const dt=(id,val)=>{if(!val)return;const [y,m,d]=val.split('-');p.append(id+'_year',y);p.append(id+'_month',String(+m));p.append(id+'_day',String(+d))};
   dt('entry.1995178559',v.nascimento);
   if(v.email)p.append('entry.646751648',v.email);
+  if(v.primeira)p.append('entry.1035326124',v.primeira);
   if(v.batizado)p.append('entry.2057377183',v.batizado);
   if(v.batizado==='Sim')dt('entry.332176388',v.batismo);
   p.append('entry.969359811',AUT);
